@@ -14,7 +14,7 @@ class Stack:
         if self.head == None:
             return True
         else :
-            return false
+            return False
     
     def push(self,data):
         if self.head == None :
@@ -41,14 +41,30 @@ class Stack:
 
     def display(self):
         iternode = self.head
+       
         if self.isEmpty():
             print("Stack Underflow")
         else:
+            items = []
             while (iternode != None):
-                print(iternode.data , end = " ")
+                items.append(str(iternode.data )) 
                 iternode = iternode.next
+
                 if(iternode != None):
-                    print(" > ")
+                    print(" -> ".join(reversed(items)))
             print()
             return
-    
+
+mystack = Stack()
+mystack.push(10)
+mystack.push(20)
+mystack.push(30)
+mystack.push(40)
+mystack.push(50)
+
+print("Stack ELements : ")
+mystack.display()
+
+mystack.pop()
+print("Top element is :")
+print(mystack.peek())
